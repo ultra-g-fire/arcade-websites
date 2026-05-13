@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ULTRA ARCADE</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕹️</text></svg>">
+  
+  <style>
+    :root {
+      --bg-color: radial-gradient(circle, #000428 0%, #000000 100%);
+      --text-color: white;
+      --accent-color: #00d2ff;
+      --panel-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    .light-theme {
+      --bg-color: #f0f0f0;
+      --text-color: #222;
+      --accent-color: #004e92;
+      --panel-bg: rgba(0, 0, 0, 0.05);
+    }
+
+    /* --- CURSOR STYLING --- */
+    html, body {
+      cursor: none !important; /* Hide real mouse */
+    }
+
+    #custom-cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent-color);
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      box-shadow: 0 0 15px var(--accent-color);
+      animation: cursor-glitch 0.5s infinite;
+    }
+
+    @keyframes cursor-glitch {
+      0% { transform: translate(0,0) skew(0deg); opacity: 1; }
+      20% { transform: translate(-2px, 2px) skew(10deg); opacity: 0.8; }
+      60% { border-color: #ff00ff; box-shadow: 0 0 15px #ff00ff; }
+      100% { transform: translate(0,0); border-color: var(--accent-color); }
+    }
+    /* --------------------- */
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 300vh;
+      margin: 0;
+      padding-top: 40px;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    .settings-icon { position: fixed; top: 20px; right: 20px; font-size: 30px; cursor: pointer; z-index: 100; transition: 0.3s; }
+    .settings-icon:hover { transform: rotate(90deg); }
+    #settingsMenu { display: none; position: fixed; top: 70px; right: 20px; background: #111; border: 1px solid var(--accent-color); padding: 20px; border-radius: 10px; z-index: 101; color: white; }
+
+    .keypad-container {
+      background: var(--panel-bg);
+      padding: 30px;
+      border-radius: 20px;
+      border: 2px solid var(--accent-color);
+      margin: 40px 0;
+      width: 280px;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+    }
+    #display {
+      font-family: 'Courier New', monospace;
+      font-size: 32px;
+      background: rgba(0,0,0,0.3);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      letter-spacing: 8px;
+      color: var(--accent-color);
+      min-height: 40px;
+    }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .keypad button {
+      padding: 20px;
+      font-size: 20px;
+      background: rgba(255,255,255,0.1);
+      color: var(--text-color);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      cursor: none; /* Keep custom cursor hidden here too */
+      transition: 0.2s;
+    }
+    .keypad button:hover { background: var(--accent-color); color: white; }
+
+    .game-wrapper { width: 95%; max-width: 1000px; margin-top: 60px; }
+    iframe { width: 100%; height: 600px; border: 3px solid var(--accent-color); border-radius: 15px; background: black; }
+    
+    .s-btn { background: var(--accent-color); border: none; color: white; padding: 5px 10px; border-radius: 5px; cursor: none; }
+  </style>
+</head>
+<body id="pageBody">
+
+  <div id="custom-cursor"></div>
+
+  <div class="settings-icon" onclick="toggleSettings()">⚙️</div>
+  <div id="settingsMenu">
+    <h3>Settings</h3>
+    <div style="margin-bottom:10px">Music: <button class="s-btn" onclick="toggleMusic()">ON/OFF</button></div>
+    <div>Theme: <button class="s-btn" onclick="toggleTheme()">Switch</button></div>
+  </div>
+
+  <audio id="creepyAudio" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Ultra Arcade</h1>
+  <a href="index.html" style="color:var(--accent-color); text-decoration:none;">← Return Home</a>
+
+  <div class="keypad-container">
+    <h3>SECRET VAULT</h3>
+    <div id="display">____</div>
+    <div class="keypad">
+      <button onclick="press(1)">1</button><button onclick="press(2)">2</button><button onclick="press(3)">3</button>
+      <button onclick="press(4)">4</button><button onclick="press(5)">5</button><button onclick="press(6)">6</button>
+      <button onclick="press(7)">7</button><button onclick="press(8)">8</button><button onclick="press(9)">9</button>
+      <button onclick="clearCode()" style="background:rgba(255,0,0,0.2)">C</button>
+      <button onclick="press(0)">0</button>
+      <button onclick="clearCode()" style="background:rgba(255,255,255,0.05)">←</button>
+    </div>
+  </div>
+
+  <div class="game-wrapper">
+    <h2 style="color:var(--accent-color)">Veck.io</h2>
+    <iframe src="https://veck.io/" allowfullscreen="true"></iframe>
+  </div>
+
+  <div class="game-wrapper">
+    <h2 style="color:var(--accent-color)">Geometry Dash</h2>
+    <iframe src="https://geometry-dash.io/embed/" allowfullscreen="true"></iframe>
+  </div>
+
+  <script>
+    // --- CURSOR LOGIC ---
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = (e.clientX - 10) + 'px';
+      cursor.style.top = (e.clientY - 10) + 'px';
+    });
+
+    document.addEventListener('mousedown', () => { cursor.style.transform = "scale(0.7)"; });
+    document.addEventListener('mouseup', () => { cursor.style.transform = "scale(1)"; });
+    // -------------------
+
+    const audio = document.getElementById('creepyAudio');
+    const playMusic = () => { audio.play(); window.removeEventListener('mousemove', playMusic); };
+    window.addEventListener('mousemove', playMusic);
+
+    function toggleSettings() {
+      const menu = document.getElementById('settingsMenu');
+      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+    function toggleMusic() { audio.paused ? audio.play() : audio.pause(); }
+    function toggleTheme() { document.getElementById('pageBody').classList.toggle('light-theme'); }
+
+    let currentInput = "";
+    const correctPin = "2026"; 
+
+    function press(num) {
+      if (currentInput.length < 4) {
+        currentInput += num;
+        updateDisplay();
+      }
+      if (currentInput.length === 4) {
+        if (currentInput === correctPin) {
+          document.getElementById("display").style.color = "#00ff00";
+          document.getElementById("display").innerText = "PASS";
+          setTimeout(() => { window.location.href = "vault.html"; }, 500);
+        } else {
+          document.getElementById("display").style.color = "#ff0000";
+          document.getElementById("display").innerText = "FAIL";
+          setTimeout(clearCode, 800);
+        }
+      }
+    }
+
+    function updateDisplay() {
+      let dots = currentInput;
+      while(dots.length < 4) dots += "_";
+      document.getElementById("display").innerText = dots;
+    }
+
+    function clearCode() {
+      currentInput = "";
+      document.getElementById("display").style.color = "var(--accent-color)";
+      document.getElementById("display").innerText = "____";
+    }
+  </script>
+
+</body>
+</html>
